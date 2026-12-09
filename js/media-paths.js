@@ -11,7 +11,7 @@ const MEDIA_PATHS = {
   banners: ["assets/banners/baner.webp", "assets/banners/banner2222.webp", ""],
   services: {
     1: "", 2: "assets/photos/hydra-facial.webp", 3: "", 4: "", 5: "", 6: "assets/photos/bibi-glow-glass-skin-facial.webp", 7: "assets/photos/mole-wart-skin-tag-removal.webp",
-    8: "assets/photos/pico-laser-freckles-and-spots-removal.webp", 9: "assets/photos/pico-laser-tattoo-removal.webp", 10: "assets/photos/plasma-fibroblast-skin-tightening.webp", 11: "assets/photos/hijama-cupping-therapy.webp", 12: "assets/photos/hijama-cupping-therapy.webp", 13: ""
+    8: "assets/photos/pico-laser-freckles-and-spots-removal.webp", 9: "assets/photos/pico-laser-tattoo-removal.webp", 10: "assets/photos/plasma-fibroblast-skin-tightening.webp", 11: "assets/photos/pico-laser-stretch-marks-removal.webp", 12: "assets/photos/hijama-cupping-therapy.webp", 13: ""
   },
   serviceNames: {
     1: "Carbon Laser Facial",
@@ -39,7 +39,7 @@ const clinicalIcons = {
   shield: clinicalIcon('🛡️'), support: clinicalIcon('💬')
 };
 const SITE_MEDIA = {
-  siteVersion: 6,
+  siteVersion: 7,
   logoSvg: clinicalIcons.laser,
   banners: [],
   categories: {
@@ -66,9 +66,11 @@ const SITE_MEDIA = {
   const mediaUrl = (value) => {
     if (!nonEmpty(value)) return '';
     const source = value.trim();
-    return source.startsWith('<svg')
-      ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(source)}`
-      : source;
+    if (source.startsWith('<svg')) {
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(source)}`;
+    }
+    // Resolve local asset paths consistently, including when the page is hosted in a subdirectory.
+    try { return new URL(source, document.baseURI).href; } catch (_) { return source; }
   };
   const safeImage = (source, alt, className = '') => {
     const img = document.createElement('img');
@@ -125,8 +127,13 @@ const SITE_MEDIA = {
       }
       const source = mediaForService(service);
       if (!source) return; // Keep the existing treatment icon / placeholder.
-      imageWrap.replaceChildren(safeImage(source, service.name));
-      imageWrap.classList.add('srv-img');
+      const image = safeImage(source, service.name);
+      image.addEventListener('error', () => {
+        const fallback = getActiveMedia()?.serviceIcons?.[service.id] || SITE_MEDIA.serviceIcons[service.id];
+        if (fallback) imageWrap.replaceChildren(safeImage(fallback, service.name, 'product-icon'));
+      }, { once: true });
+      imageWrap.replaceChildren(image);
+      imageWrap.classList.add('srv-img', 'sc-img-wrap');
     });
   }
 
@@ -208,6 +215,13 @@ const SITE_MEDIA = {
           return result;
         };
       }
+      const grid = document.getElementById('sg');
+      if (grid && 'MutationObserver' in window) {
+        new MutationObserver(() => window.setTimeout(patchServiceCards, 0)).observe(grid, { childList: true });
+      }
+      document.addEventListener('click', (event) => {
+        if (event.target.closest('.cpill')) window.setTimeout(patchServiceCards, 0);
+      });
       window.refreshMediaPaths();
     }, 0);
   });
