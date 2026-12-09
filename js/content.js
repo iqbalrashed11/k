@@ -19,7 +19,7 @@ const SITE_CONTENT = {
     text: "🎯 প্রথম ভিজিটে ২০% ছাড়! সীমিত সময়ের বিশেষ অফার — আজই বুক করুন",
     btnText: "এখনই বুক করুন →"
   },
-  brandName: "লেজার গ্লো কুইন | HijamaPlus",
+  brandName: "লেজার গ্লো কুইন",
   navMenu: [
     { id: "sec-banner", name: "হোম" },
     { id: "sec-services", name: "সেবাসমূহ" },
