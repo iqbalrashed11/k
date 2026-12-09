@@ -8,7 +8,7 @@ const MEDIA_PATHS = {
     png: "",
     svg: ""
   },
-  banners: ["assets/banners/1000013688_compressed.webp", "", ""],
+  banners: ["assets/banners/baner.webp", "", ""],
   services: {
     1: "", 2: "", 3: "", 4: "", 5: "", 6: "", 7: "",
     8: "", 9: "", 10: "", 11: "", 12: "", 13: ""
