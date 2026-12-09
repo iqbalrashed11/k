@@ -1,31 +1,4 @@
-document.addEventListener('DOMContentLoaded', () => { init5SecAutoChat(); });
-
-function init5SecAutoChat() {
-  const c = getActiveContent();
-  const callBtn = document.getElementById('chatCallLink');
-  const waBtn = document.getElementById('chatWaLink');
-  const orderBtn = document.getElementById('chatMsLink');
-  if (callBtn) callBtn.href = `tel:+88${c.contact.phone}`;
-  if (waBtn) waBtn.href = `https://wa.me/${c.contact.whatsapp}`;
-  if (orderBtn) orderBtn.href = `https://wa.me/${c.contact.whatsapp}`;
-  setTimeout(() => { const win = document.getElementById('chat-window'); if (win?.classList.contains('hidden')) win.classList.remove('hidden'); }, 5000);
-}
-
-function toggleChatWindow() { const win = document.getElementById('chat-window'); if (win) win.classList.toggle('hidden'); }
-
-function sendChatMessage() {
-  const inp = document.getElementById('chatInput');
-  const txt = inp?.value.trim();
-  if (!txt) return;
-  const body = document.getElementById('chatBody');
-  body.insertAdjacentHTML('beforeend', `<div class="cmsg user"></div>`);
-  body.lastElementChild.textContent = txt;
-  inp.value = '';
-  const lower = txt.toLowerCase();
-  let answer = 'আপনি লেজার ট্রিটমেন্ট, হিজামা, ফেসিয়াল বা MBBS পরামর্শ—যেকোনো সেবার প্রশ্ন করতে পারেন। অ্যাপয়েন্টমেন্ট নিতে WhatsApp-এ মেসেজ দিন।';
-  if (/হিজামা|cupping/.test(lower)) answer = 'ইসলামিক হিজামা থেরাপিতে পিঠের ব্যথা, মাইগ্রেন ও টক্সিন দূরীকরণে জীবাণুমুক্ত পরিবেশে সেবা দেওয়া হয়। বুক করতে কল বা WhatsApp করুন।';
-  else if (/ফেসিয়াল|facial|হাইড্রা|carbon/.test(lower)) answer = 'আমাদের Carbon Laser Facial ও Hydrafacial সেবা ত্বকের ডিপ ক্লিনিং ও গ্লো বাড়ায়। প্রথম ভিজিটে ২০% ছাড় রয়েছে।';
-  else if (/লেজার|laser|ট্যাটু|মাছি|দাগ/.test(lower)) answer = 'লেজার হেয়ার রিমুভাল, CO2, ট্যাটু ও দাগ অপসারণসহ বিভিন্ন লেজার সেবা উপলভ্য। নির্দিষ্ট মূল্য ও সেশন জানতে WhatsApp করুন।';
-  else if (/ডাক্তার|consult|পরামর্শ|mbbs/.test(lower)) answer = 'অভিজ্ঞ MBBS স্কিন স্পেশালিস্ট থেকে ত্বক ও চুলের পরীক্ষা ও পরামর্শ নিতে অ্যাপয়েন্টমেন্ট নিন।';
-  setTimeout(() => { body.insertAdjacentHTML('beforeend', `<div class="cmsg bot"></div>`); body.lastElementChild.textContent = answer; body.scrollTop = body.scrollHeight; }, 600);
-}
+document.addEventListener('DOMContentLoaded',()=>{init5SecAutoChat()});
+function init5SecAutoChat(){const c=getActiveContent();const call=document.getElementById('chatCallLink'),wa=document.getElementById('chatWaLink'),order=document.getElementById('chatMsLink');if(call)call.href=`tel:+88${c.contact.phone}`;if(wa)wa.href=`https://wa.me/${c.contact.whatsapp}`;if(order)order.href=`https://wa.me/${c.contact.whatsapp}`;setTimeout(()=>{const win=document.getElementById('chat-window');if(win?.classList.contains('hidden'))win.classList.remove('hidden')},5000)}
+function toggleChatWindow(){const win=document.getElementById('chat-window');if(win)win.classList.toggle('hidden')}
+function sendChatMessage(){const input=document.getElementById('chatInput'),body=document.getElementById('chatBody');const txt=input?.value.trim();if(!txt||!body)return;body.insertAdjacentHTML('beforeend','<div class="cmsg user"></div>');body.lastElementChild.textContent=txt;input.value='';const lower=txt.toLowerCase();let answer='লেজার গ্লো কুইন | HijamaPlus-এ আপনাকে স্বাগতম। MBBS ডাক্তারের পরামর্শ ও যেকোনো সেবার জন্য সরাসরি WhatsApp করুন।';if(/হিজামা|cupping|হিজামাসহ/.test(lower))answer='হিজামা চিকিৎসা সুন্নতি পদ্ধতি ও স্বাস্থ্যসম্মত পরিবেশে পরিচালিত হয়। পিঠের ব্যথা, মাইগ্রেন ও টক্সিন দূরীকরণে বুকিং নেওয়া যাবে।';else if(/ফেসিয়াল|facial|hydra|carbon|গ্লো/.test(lower))answer='আমাদের কার্বন লেজার, হাইড্রাফেসিয়াল ও কোরিয়ান গ্লাস স্কিন ফেসিয়াল রয়েছে। সঠিক ট্রিটমেন্টের জন্য কন্সালটেশন নেওয়া উত্তম।';else if(/লেজার|hair|leaser|হেয়ার|স্কার|দাগ|ট্যাটু/.test(lower))answer='আমাদের লেজার ট্রিটমেন্টে হেয়ার রিমুভাল, CO2 স্কার লেজার, দাগ অপসারণ ও ট্যাটু রিমুভাল রয়েছে। চিকিৎসার আগে স্কিন মূল্যায়ন করা হয়।';else if(/ডাক্তার|consult|পরামর্শ|mbbs/.test(lower))answer='অভিজ্ঞ MBBS স্কিন স্পেশালিস্ট আপনার ত্বক ও চুলের সমস্যা পরীক্ষা করে প্রয়োজনীয় চিকিৎসা পরিকল্পনা দেন।';setTimeout(()=>{body.insertAdjacentHTML('beforeend','<div class="cmsg bot"></div>');body.lastElementChild.textContent=answer;body.scrollTop=body.scrollHeight},600)}
